@@ -1,0 +1,3 @@
+If you want to implement some object differently, you have a pretty easy way how to do. Just decide which type do you want to implement and create a class that extends {AbstractEnemy, AbstractHero, AbstractTurret, AbstractProjectile, AbstractStar} depending on chosen type. Then open appropriate file in resources/META-INF/services and change the first (and the only) line in the file to location of your class.
+
+You can try the system even without creating a new class - try altering SimpleEnemy (in resources/META-INF/services/AbstractEnemy) with FearfulEnemy.
