@@ -1,3 +1,15 @@
-If you want to implement some object differently, you have a pretty easy way how to do. Just decide which type do you want to implement and create a class that extends {AbstractEnemy, AbstractHero, AbstractTurret, AbstractProjectile, AbstractStar} depending on chosen type. Then open appropriate file in resources/META-INF/services and change the first (and the only) line in the file to location of your class.
+If you want to implement some object differently, you can create a plugin. Just add a new (Maven) module to the game with dependency on PluginAPI module. Then you implement plugin by creating 5 non-abstract classes, each of them extends one of the [AbstractEnemy, AbstractHero, AbstractTurret, AbstractProjectile, AbstractStar].
 
-You can try the system even without creating a new class - try altering SimpleEnemy (in resources/META-INF/services/AbstractEnemy) with FearfulEnemy.
+Then you create a MANIFEST.MF file in src/main/resources/META-INF folder and add those rows:
+```
+AbstractEnemy: <your_path>
+AbstractHero: <your_path>
+AbstractProjectile: <your_path>
+AbstractStar: <your_path>
+AbstractTurret: <your_path>
+```
+where `<your_path>` is where your class that extends given abstract class lies in src/main/java filder. For example, if you have file MyEnemy.java in src/main/java/my_implementation filder, you write `my_implementation.MyEnemy`.
+
+Then you create a JAR artifact from that module. And then you can load it as your own plugin.
+
+It's recommended to put your plugins (packed in JAR) to /plugins folder.
